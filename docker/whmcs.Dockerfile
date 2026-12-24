@@ -12,7 +12,7 @@
 #
 # Base image: Debian bookworm, not Alpine. ionCube ships no musl loader for aarch64 (Apple Silicon hosts),
 # and the IMAP extension needs libc-client, which bookworm still packages (trixie dropped it).
-FROM php:8.3.33-fpm-bookworm
+FROM php:8.3.38-fpm-bookworm@sha256:9fb1ae5da3e6593cf37d1194317f3334325f5fbd8f75f7c6d9dba6467e1ceba5
 
 ARG TARGETARCH
 

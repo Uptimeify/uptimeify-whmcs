@@ -5,7 +5,7 @@ name: uptimeify-whmcs-sandbox
 
 services:
   db:
-    image: mariadb:10.11.19
+    image: mariadb:10.11.20@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
     # WHMCS does not support strict mode and recommends utf8_unicode_ci (docs.whmcs.com, System Requirements).
     command: ["--sql-mode=NO_ENGINE_SUBSTITUTION", "--character-set-server=utf8", "--collation-server=utf8_unicode_ci"]
     environment:
@@ -34,7 +34,7 @@ services:
         ipv4_address: 172.30.88.10       # fixed, so the IP does not change on `down` (cron runs here; licence, README)
 
   web:
-    image: nginx:1.30.4-alpine
+    image: nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
     # Loopback only: a development licence requires the installation to be private.
     ports: ["127.0.0.1:8088:80"]
     volumes:
@@ -47,7 +47,7 @@ services:
         ipv4_address: 172.30.88.11       # fixed: WHMCS sees this address as SERVER_ADDR on web requests
 
   mailpit:
-    image: axllent/mailpit:v1.31.1
+    image: axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
     ports: ["127.0.0.1:8025:8025"]     # web UI; WHMCS sends SMTP to mailpit:1025 inside the network
     networks: [sandbox]
 

@@ -30,3 +30,4 @@ All notable changes to this project are documented here. The format follows
 - Unpaged lists (custom fields, tags, packages) are accepted as a plain array and as `{items, …}`; the connect handshake asks for the new form.
 - The target host limits (`targetHostMonitorLimitReached`, `targetHostPlatformLimitReached`) end a job at once with a plain reason instead of being retried.
 - `invalidUrl` is retried with limits (job backoff, once per daily reconcile), because a domain that does not resolve yet is refused with the same code as a private address.
+- Development only: PHPStan 2, illuminate/database 12 for the tests, refreshed dev dependencies, CI actions and sandbox images. The module code is unchanged.

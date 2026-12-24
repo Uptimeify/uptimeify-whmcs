@@ -10,3 +10,5 @@ parameters:
     scanFiles:
         - tests/stubs/whmcs.php
     treatPhpDocTypesAsCertain: false
+    # The tests call the same function twice on purpose (activate, resolve): a second call is not a known value.
+    rememberPossiblyImpureFunctionValues: false

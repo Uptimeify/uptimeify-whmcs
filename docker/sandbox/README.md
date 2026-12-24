@@ -10,10 +10,10 @@ A local WHMCS 9 installation with the addon bind-mounted, talking to the local U
 
 | Service | Image | Purpose |
 | --- | --- | --- |
-| `db` | `mariadb:10.11.19` | WHMCS database (strict mode off, `utf8_unicode_ci`), data in `docker/data/db/` (gitignored) |
-| `php` | `docker/whmcs.Dockerfile` (`php:8.3.33-fpm-bookworm` + ionCube Loader + WHMCS extensions) | PHP-FPM, WHMCS from `docker/whmcs/`, the repo at `modules/addons/uptimeify` (read only) |
-| `web` | `nginx:1.30.4-alpine` | `http://localhost:8088`, bound to 127.0.0.1 only |
-| `mailpit` | `axllent/mailpit:v1.31.1` | catches all WHMCS mail, UI at `http://localhost:8025` |
+| `db` | `mariadb:10.11.20` | WHMCS database (strict mode off, `utf8_unicode_ci`), data in `docker/data/db/` (gitignored) |
+| `php` | `docker/whmcs.Dockerfile` (`php:8.3.38-fpm-bookworm` + ionCube Loader + WHMCS extensions) | PHP-FPM, WHMCS from `docker/whmcs/`, the repo at `modules/addons/uptimeify` (read only) |
+| `web` | `nginx:1.30.9-alpine` | `http://localhost:8088`, bound to 127.0.0.1 only |
+| `mailpit` | `axllent/mailpit:v1.35.1` | catches all WHMCS mail, UI at `http://localhost:8025` |
 
 ## Prerequisites
 

@@ -76,11 +76,12 @@ namespace {
     if (!function_exists('localAPI')) {
         /**
          * Fake EncryptPassword/DecryptPassword are reversible: enc:<base64>.
+         * No native return type: WHMCS does not declare one, so callers must not rely on it.
          *
          * @param array<string,mixed> $values
          * @return array<string,mixed>
          */
-        function localAPI(string $command, array $values = [], ?string $admin = null): array
+        function localAPI(string $command, array $values = [], ?string $admin = null)
         {
             $GLOBALS['uptimeify_test']['localApi'][] = [$command, $values];
             return match ($command) {

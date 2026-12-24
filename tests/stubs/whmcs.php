@@ -76,7 +76,7 @@ namespace {
     if (!function_exists('localAPI')) {
         /**
          * Fake EncryptPassword/DecryptPassword are reversible: enc:<base64>.
-         * No native return type: WHMCS does not declare one, so callers must not rely on it.
+         * No native return type on purpose: the module must check the result instead of relying on it.
          *
          * @param array<string,mixed> $values
          * @return array<string,mixed>

@@ -27,6 +27,7 @@ final class RateLimitGuardTest extends TestCase
         } catch (RateLimitedException) {
             $thrown = true;
         }
+        // @phpstan-ignore staticMethod.alreadyNarrowedType (PHPStan infers the rethrow, the test proves it)
         self::assertTrue($thrown, 'the last RateLimitedException is rethrown');
         self::assertSame(4, $calls);
         self::assertSame([60, 60, 60], $sleeps);
